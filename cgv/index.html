@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="../img/icone-180.png">
 <link rel="preload" href="../polices/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../polices/azeret-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Kit de mesure Belle Devanture v2 : rien n'est envoyé à Google avant l'accord du visiteur -->
+<!-- Kit de mesure Belle Devanture v2.1 : rien n'est envoyé à Google avant l'accord du visiteur -->
 <script>
 (function () {
   var ID = 'G-62GGEBKN2W';
@@ -49,20 +49,21 @@
     // d'un autre usage seulement (Google Ads…) ne mesure pas l'audience : on y ajoute alors la mesure du site
     var tags = [].map.call(document.querySelectorAll('script[src*="googletagmanager.com/gtag/js"], script[src*="googletagmanager.com/gtm.js"]'), function (t) { return (/[?&]id=([^&]+)/.exec(t.src) || [])[1] || ''; });
     var configured = [].some.call(window.dataLayer, function (a) { return a && a[0] === 'config' && a[1] === ID; });
-    // cookie de mesure limité à 390 jours (CNIL : 13 mois au plus ; Google : 2 ans par défaut)
+    // cookie de mesure limité à 390 jours (CNIL : 13 mois au plus ; Google : 2 ans par défaut), posé sur l'hôte exact du site : sans cookie_domain,
+    // Google le pose sur le domaine le plus haut (.belledevanture.fr) et tous les sites en *.belledevanture.fr partageraient le même visiteur, lu avant son accord
     if (!tags.length) {
       gtag('js', new Date());
-      gtag('config', ID, { cookie_expires: 33696000 });
+      gtag('config', ID, { cookie_expires: 33696000, cookie_domain: location.hostname });
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
       document.head.appendChild(s);
     } else if (!configured && tags.every(function (t) { return t && t !== ID && !/^GTM?-/.test(t); })) {
-      gtag('config', ID, { cookie_expires: 33696000 });
+      gtag('config', ID, { cookie_expires: 33696000, cookie_domain: location.hostname });
     }
     var first = true;
     try { first = !sessionStorage.getItem('bd_kit'); sessionStorage.setItem('bd_kit', '1'); } catch (e) {}
-    if (first) gtag('event', 'bd_kit', { kit_version: '2' });
+    if (first) gtag('event', 'bd_kit', { kit_version: '2.1' });
     queue.splice(0).forEach(function (q) { gtag('event', q[0], q[1]); });
   };
   // à appeler par le bandeau quand le visiteur retire son accord : plus rien ne part ensuite, consentement Google refusé
