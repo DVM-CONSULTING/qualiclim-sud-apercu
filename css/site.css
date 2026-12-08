@@ -604,6 +604,7 @@ html.visionneuse-ouverte { overflow: hidden; }
 .pied__colonnes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
 .pied__colonnes p { font: 400 14px/1.5 var(--f); }
 .pied__colonnes a { text-decoration: none; border-bottom: 1px solid rgba(244,242,238,.3); }
+.pied__colonnes p a { display: inline-block; padding-block: 4px; } /* zone de toucher de 24 px au moins (WCAG 2.5.8) */
 .pied__t { font: 500 12px/1 var(--f) !important; opacity: .6; margin-bottom: 12px !important; }
 @media (max-width: 820px) { .pied__colonnes { grid-template-columns: 1fr 1fr; } }
 .pied__bas { display: grid; gap: 14px; border-top: 1px solid rgba(244,242,238,.14); padding-top: 24px; }
