@@ -11,7 +11,7 @@
  *   - `404.html`, `sitemap.xml`, `robots.txt`, `_headers`.
  *
  * Standard Belle Devanture (REGLES/STANDARD-SITE.md) :
- *   - le kit de mesure v2 est la COPIE EXACTE de l'extrait de l'Arrière-boutique (`outils/kit-bd-v2.html`) ;
+ *   - le kit de mesure v2.1 est la COPIE EXACTE de l'extrait de l'Arrière-boutique (`outils/kit-bd-v2.html`) ;
  *     seul `{{MESURE_ID}}` est remplacé, et seulement par un identifiant de forme `G-…` ;
  *   - sans identifiant de mesure : ni kit, ni bandeau, ni « Gérer mes cookies » (un bandeau qui demande un accord
  *     pour rien serait une information fausse), et la politique de confidentialité le dit ;
@@ -48,7 +48,7 @@ const MAJ = `${jo === 1 ? '1er' : jo} ${MOIS[mo - 1]} ${an}`;
 const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 // ------------------------------------------------------------------ kit de mesure : copie exacte, jamais retouchée
-const KIT_EMPREINTE = '5f8a267fd06227d858980ec8358afa95ff4de4f4c3d5d21eee02a805ba0d1a2c'; // = web-creator/packages/socle/src/mesure/kit-bd-v2.html
+const KIT_EMPREINTE = '32b5228c63565fcd2bbf9dd7539fa0bd5ce418dad618596567841c0ea1f2fa88'; // kit v2.1 de l'Arrière-boutique (16/10/2026, cookie sur l'hôte exact)
 const kitBrut = lire('outils/kit-bd-v2.html');
 if (crypto.createHash('sha256').update(kitBrut).digest('hex') !== KIT_EMPREINTE) echec('outils/kit-bd-v2.html a changé : une nouvelle version du kit se recopie depuis l\'Arrière-boutique, avec sa nouvelle empreinte.');
 const kit = MESURE ? kitBrut.replace('{{MESURE_ID}}', C.mesureId).trim() : '';
