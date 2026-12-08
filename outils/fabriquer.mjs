@@ -92,7 +92,8 @@ function grapheAccueil() {
     { '@type': 'HVACBusiness', '@id': `${D}/#entreprise`, name: 'Qualiclim Sud', legalName: 'QUALICLIM', url: `${D}/`, logo: `${D}/img/logo.webp`, image: `${D}/img/partage.jpg`,
       description: 'Vente, pose et entretien de climatisation réversible (pompe à chaleur air-air), de Fréjus à Cannes.',
       telephone: '+33634493249', email: 'contact@qualiclimsud.fr',
-      areaServed: ['Fréjus', 'Saint-Raphaël', 'Théoule-sur-Mer', 'Mandelieu-la-Napoule', 'Cannes'].map(name => ({ '@type': 'City', name })),
+      areaServed: [...['Fréjus', 'Saint-Raphaël', 'Théoule-sur-Mer', 'Mandelieu-la-Napoule', 'Cannes'].map(name => ({ '@type': 'City', name })), { '@type': 'Place', name: 'Agay (Saint-Raphaël)' }],
+      makesOffer: ['Vente de climatisation réversible', 'Pose de climatisation réversible', 'Entretien de climatisation'].map(name => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, areaServed: 'De Fréjus à Cannes' } })),
       brand: ['Mitsubishi Electric', 'Daikin', 'Gree', 'Midea', 'Movair', 'Mundoclima', 'Toshiba', 'Panasonic', 'Atlantic', 'Hisense'].map(name => ({ '@type': 'Brand', name })),
       knowsAbout: ['Climatisation réversible', 'Pompe à chaleur air-air', 'Entretien de climatisation'],
       identifier: { '@type': 'PropertyValue', propertyID: 'SIREN', value: '797445715' } },
@@ -403,8 +404,14 @@ ${PROD ? '' : OUVERT ? `
 	}
 	@longue path /polices/* /js/vendor/*
 	header @longue Cache-Control "public, max-age=31536000, immutable"
-	@medias path *.webp *.jpg *.png *.ico *.mp4 *.webm
+	@medias path *.webp *.jpg *.png *.ico *.mp4 *.webm /cote/*
 	header @medias Cache-Control "public, max-age=2592000"
+	# Feuilles de style et scripts appelés avec leur empreinte (?v=…) : l'adresse change dès que le fichier change
+	@versionnes {
+		path /css/* /js/*
+		query v=*
+	}
+	header @versionnes Cache-Control "public, max-age=31536000, immutable"
 
 	# Les coulisses du dépôt ne sont jamais servies ; la page 404 ne se demande pas directement
 	@interne path_regexp interne ^/(\\..*|outils/.*|contenus/.*|outil-stock/.*|configuration\\.json|_headers|404\\.html|.*\\.md|.*\\.mjs)$
